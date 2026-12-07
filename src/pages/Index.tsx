@@ -10,6 +10,7 @@ import CursorFollower from "@/components/CursorFollower";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import DemoPopup from "@/components/DemoPopup";
 import Founder from "@/components/Founder";
+import FeeStatusSection from "@/components/FeeStatusSection";
 
 const Index = () => {
   return (
@@ -20,6 +21,7 @@ const Index = () => {
       <Founder/>
       <Courses />
       <CertificateSection />
+      <FeeStatusSection />
       <Gallery />
       <Contact />
       <Footer />

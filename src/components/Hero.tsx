@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, Users, Award } from "lucide-react";
+import { ArrowRight, BookOpen, Users, Award, Wallet } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 
 const stats = [
@@ -76,6 +76,13 @@ const Hero = () => {
             >
               Explore Courses
               <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              onClick={() => scrollTo("#fee-status")}
+              className="flex items-center gap-2 rounded-full border-2 border-light-teal/50 bg-light-teal/15 px-7 py-3.5 font-semibold text-cream-light transition-all hover:bg-light-teal/30"
+            >
+              <Wallet className="h-4 w-4 text-light-teal" />
+              Check Fee Status
             </button>
           </motion.div>
         </div>

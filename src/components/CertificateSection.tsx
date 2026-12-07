@@ -1,7 +1,6 @@
 import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Award, Search, Download, Eye, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useRef, useState, useEffect, useCallback } from "react";
+import { Award, Search, Eye, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import CertificateModal from "./CertificateModal";
 
 const CertificateSection = () => {
@@ -14,9 +13,8 @@ const CertificateSection = () => {
   const [errorMsg, setErrorMsg] = useState("");
   const [showModal, setShowModal] = useState(false);
 
-  const handleSearchCertificate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanRoll = rollNo.trim();
+  const fetchCertificateByRoll = useCallback(async (rollValue: string, autoOpenModal = false) => {
+    const cleanRoll = rollValue.trim();
     if (!cleanRoll) {
       setErrorMsg("Please enter your Roll Number.");
       return;
@@ -38,6 +36,7 @@ const CertificateSection = () => {
 
       if (data && data.success && data.certificate) {
         setCertificate(data.certificate);
+        if (autoOpenModal) setShowModal(true);
       } else {
         setErrorMsg(
           data?.message ||
@@ -52,6 +51,24 @@ const CertificateSection = () => {
     } finally {
       setLoading(false);
     }
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    let rollParam = params.get("roll");
+    if (!rollParam && window.location.hash.includes("roll=")) {
+      const hashQuery = window.location.hash.split("?")[1] || "";
+      rollParam = new URLSearchParams(hashQuery).get("roll");
+    }
+    if (rollParam) {
+      setRollNo(rollParam);
+      fetchCertificateByRoll(rollParam, true);
+    }
+  }, [fetchCertificateByRoll]);
+
+  const handleSearchCertificate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await fetchCertificateByRoll(rollNo, false);
   };
 
   return (
@@ -175,7 +192,7 @@ const CertificateSection = () => {
                     Score / Marks
                   </p>
                   <p className="text-sm font-bold text-foreground">
-                    {certificate.percentage ||
+                    {certificate.percentage ??
                       (certificate.theoryExamMarks || 0) +
                         (certificate.practicalExamMarks || 0)}
                     % Marks
